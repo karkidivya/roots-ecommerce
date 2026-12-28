@@ -73,9 +73,14 @@ export default async function ProductsPage({
     <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div className="flex items-end justify-between mb-6 sm:mb-10">
         <h1 className="font-serif text-3xl sm:text-4xl">All Products</h1>
-        <p className="hidden sm:block text-xs text-muted-foreground">
-          {items.length} {items.length === 1 ? 'item' : 'items'}
-        </p>
+        <div className="flex items-baseline gap-5 text-xs text-muted-foreground">
+          <Link href="/rack" className="underline underline-offset-4 hover:text-foreground">
+            Shop the 3D rack
+          </Link>
+          <p className="hidden sm:block">
+            {items.length} {items.length === 1 ? 'item' : 'items'}
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-[240px_1fr]">

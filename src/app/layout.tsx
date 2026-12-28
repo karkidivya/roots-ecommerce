@@ -17,9 +17,6 @@ const fraunces = Fraunces({
   weight: ['400', '500', '600', '700'],
 });
 
-const LOGO_URL =
-  'https://res.cloudinary.com/dlk4mtgle/image/upload/v1779509310/692749951_122102590203303257_7552527138558933451_n_njp3qz.jpg';
-
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || 'Nepal Shop';
 
@@ -44,13 +41,13 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: LOGO_URL.replace('/upload/', '/upload/w_32,h_32,c_fill/'), sizes: '32x32' },
-      { url: LOGO_URL.replace('/upload/', '/upload/w_64,h_64,c_fill/'), sizes: '64x64' },
+      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicon-64.png', sizes: '64x64', type: 'image/png' },
     ],
-    apple: LOGO_URL.replace('/upload/', '/upload/w_180,h_180,c_fill/'),
+    apple: '/brand/apple-touch-icon.png',
   },
   openGraph: {
-    images: [LOGO_URL.replace('/upload/', '/upload/w_1200,h_630,c_fill/')],
+    images: [{ url: '/brand/og.png', width: 1200, height: 630, alt: APP_NAME }],
   },
 };
 
@@ -67,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: APP_NAME,
               alternateName: 'AKSHYATA by Grain Roots Food',
               url: APP_URL,
-              logo: LOGO_URL,
+              logo: new URL('/brand/logo.png', APP_URL).toString(),
               description:
                 'Buy AKSHYATA sattu, heritage grains and millet flours online in Nepal. Home delivery in Biratnagar and nationwide, cash on delivery.',
               telephone: '+977-9868074388',
