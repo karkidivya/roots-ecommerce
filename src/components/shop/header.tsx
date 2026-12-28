@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
-import { ShoppingBag, Search, Menu, X, ChevronDown, Instagram, Facebook } from 'lucide-react';
+import { Box, ShoppingBag, Search, Menu, X, ChevronDown, Instagram, Facebook } from 'lucide-react';
 import { TiktokIcon } from './tiktok-icon';
 import { useCartStore } from '@/lib/cart/store';
 import { useState, useEffect, useRef } from 'react';
 
-const LOGO_URL =
-  'https://res.cloudinary.com/dlk4mtgle/image/upload/w_120,h_120,c_fill/v1779509310/692749951_122102590203303257_7552527138558933451_n_njp3qz.jpg';
+const LOGO_URL = '/brand/logo-mark.png';
 
 interface HeaderCategory {
   name: string;
@@ -79,7 +78,7 @@ export function Header({ categories }: { categories: HeaderCategory[] }) {
 
   return (
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-border/60">
-      <div className="container mx-auto flex h-[68px] items-center gap-6 px-6">
+      <div className="container mx-auto flex h-[68px] items-center gap-2 px-4 sm:gap-6 sm:px-6">
         {/* Mobile menu toggle */}
         <button
           className="lg:hidden -ml-1 p-2"
@@ -90,24 +89,23 @@ export function Header({ categories }: { categories: HeaderCategory[] }) {
         </button>
 
         {/* Logo + wordmark on left */}
-        <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap">
-          <span className="relative h-9 w-9 overflow-hidden rounded-full ring-1 ring-border">
-            <Image
-              src={LOGO_URL}
-              alt={brand}
-              fill
-              sizes="36px"
-              className="object-cover"
-              priority
-            />
-          </span>
-          <span className="font-serif text-[22px] tracking-tight">{brand}</span>
+        <Link href="/" className="flex items-center gap-2 whitespace-nowrap sm:gap-2.5">
+          <Image
+            src={LOGO_URL}
+            alt=""
+            width={44}
+            height={44}
+            className="h-9 w-9 shrink-0 sm:h-11 sm:w-11"
+            priority
+            unoptimized
+          />
+          <span className="font-serif text-lg tracking-tight sm:text-[22px]">{brand}</span>
         </Link>
 
         {/* Desktop nav with dropdowns */}
         <div
           ref={navRef}
-          className="hidden lg:flex items-center gap-7 text-[13px] ml-4"
+          className="hidden lg:flex items-center gap-5 text-[13px] ml-4 xl:gap-7"
         >
           {/* Shop mega-menu */}
           <div
@@ -164,6 +162,14 @@ export function Header({ categories }: { categories: HeaderCategory[] }) {
             )}
           </div>
 
+          <Link
+            href="/rack"
+            aria-current={pathname === '/rack' ? 'page' : undefined}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary/10 px-3 py-1.5 font-medium text-primary transition-colors hover:bg-primary/15"
+          >
+            <Box className="h-3.5 w-3.5" />
+            3D Rack
+          </Link>
           <Link href="/wholesale" className="hover:text-muted-foreground transition-colors">
             Wholesale
           </Link>
@@ -176,7 +182,7 @@ export function Header({ categories }: { categories: HeaderCategory[] }) {
         </div>
 
         {/* Right actions */}
-        <div className="ml-auto flex items-center gap-3 text-[13px]">
+        <div className="ml-auto flex items-center gap-2 text-[13px] sm:gap-3">
           <form onSubmit={submitSearch} className="hidden md:flex relative items-center">
             <Search className="absolute left-3 h-4 w-4 text-muted-foreground pointer-events-none" />
             <input
@@ -184,7 +190,7 @@ export function Header({ categories }: { categories: HeaderCategory[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search products…"
-              className="h-9 w-44 lg:w-56 rounded-sm border border-input bg-background pl-9 pr-3 text-sm focus:w-64 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring transition-[width]"
+              className="h-9 w-44 xl:w-56 rounded-sm border border-input bg-background pl-9 pr-3 text-sm xl:focus:w-64 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring transition-[width]"
             />
           </form>
 
@@ -203,7 +209,10 @@ export function Header({ categories }: { categories: HeaderCategory[] }) {
             aria-label="Cart"
           >
             <ShoppingBag className="h-4 w-4" />
-            <span>Cart{count > 0 ? ` (${count})` : ''}</span>
+            <span className="whitespace-nowrap">
+              <span className="hidden sm:inline">Cart{count > 0 ? ' ' : ''}</span>
+              {count > 0 ? `(${count})` : ''}
+            </span>
           </button>
         </div>
       </div>
@@ -234,6 +243,14 @@ export function Header({ categories }: { categories: HeaderCategory[] }) {
             <p className="eyebrow mt-2 mb-3">Shop</p>
             <Link href="/products" onClick={() => setMobileOpen(false)} className="py-2 text-sm">
               All products
+            </Link>
+            <Link
+              href="/rack"
+              onClick={() => setMobileOpen(false)}
+              className="my-1.5 inline-flex items-center gap-2 self-start rounded-full bg-primary/10 px-3.5 py-2 text-sm font-medium text-primary"
+            >
+              <Box className="h-4 w-4" />
+              Shop the 3D rack
             </Link>
             {categories.map((c) => (
               <Link
