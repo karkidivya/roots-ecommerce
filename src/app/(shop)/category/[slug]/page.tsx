@@ -10,6 +10,10 @@ export const revalidate = 300;
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 const BRAND = process.env.NEXT_PUBLIC_APP_NAME || 'Grain Roots';
 
+// People in Nepal search for both spellings
+const displayName = (c: { slug: string; name: string }) =>
+  c.slug === 'sattu' ? 'Sattu (Satu, सातु)' : c.name;
+
 export async function generateStaticParams() {
   const all = await db.select({ slug: categoriesTable.slug }).from(categoriesTable);
   return all.map((c) => ({ slug: c.slug }));
@@ -28,7 +32,7 @@ export async function generateMetadata({
     .limit(1);
   if (!category) return { title: 'Not found' };
 
-  const title = `Buy ${category.name} Online in Nepal`;
+  const title = `Buy ${displayName(category)} Online in Nepal`;
   const description =
     category.description ||
     `Shop ${category.name} from ${BRAND}. Farmer-direct, home delivery across Nepal, cash on delivery available.`;
@@ -100,7 +104,7 @@ export default async function CategoryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h1 className="text-3xl font-bold">{category.name}</h1>
+      <h1 className="text-3xl font-bold">{displayName(category)}</h1>
       {category.description && (
         <p className="mt-2 text-muted-foreground">{category.description}</p>
       )}

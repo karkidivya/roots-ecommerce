@@ -5,11 +5,12 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { useCartStore } from '@/lib/cart/store';
+import { removeItem, updateQuantity } from '@/lib/cart/tracked';
 import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 export default function CartPage() {
-  const { items, updateQuantity, removeItem, getSubtotal } = useCartStore();
+  const { items, getSubtotal } = useCartStore();
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 

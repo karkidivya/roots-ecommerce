@@ -4,12 +4,13 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { ShoppingCart } from 'lucide-react';
 import { useCartStore } from '@/lib/cart/store';
+import { addItem } from '@/lib/cart/tracked';
 import { Button } from '@/components/ui/button';
 import type { Product } from '@/lib/db/schema';
 
 export function AddToCartButton({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
-  const { addItem, openCart } = useCartStore();
+  const openCart = useCartStore((s) => s.openCart);
   const outOfStock = product.stock <= 0;
 
   const handleAdd = () => {

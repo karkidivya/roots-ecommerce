@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { products as productsTable, categories as categoriesTable } from '@/lib/db/schema';
 import { eq, and, ne } from 'drizzle-orm';
 import { formatPrice, calculateDiscountPercent } from '@/lib/utils';
+import { ViewItemTracker } from '@/components/analytics/view-item-tracker';
 import { AddToCartButton } from '@/components/shop/add-to-cart';
 import { ProductCard } from '@/components/shop/product-card';
 import { ProductGallery } from '@/components/shop/product-gallery';
@@ -40,6 +41,7 @@ export async function generateMetadata({
   return {
     title: product.metaTitle || product.name,
     description: product.metaDescription || product.shortDescription || product.description?.slice(0, 160),
+    alternates: { canonical: `${APP_URL}/products/${product.slug}` },
     openGraph: {
       images: product.images?.[0] ? [product.images[0]] : [],
     },
@@ -121,6 +123,7 @@ export default async function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <ViewItemTracker id={product.id} name={product.name} price={product.price} />
       <nav className="text-xs text-muted-foreground mb-6 flex flex-wrap items-center gap-x-1">
         <Link href="/" className="hover:text-foreground">Home</Link>
         {category && (

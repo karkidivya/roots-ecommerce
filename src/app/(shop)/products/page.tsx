@@ -1,10 +1,16 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { db } from '@/lib/db';
 import { products as productsTable, categories as categoriesTable } from '@/lib/db/schema';
 import { and, eq, gte, lte, ilike, asc, desc, sql, type SQL } from 'drizzle-orm';
 import { ProductCard } from '@/components/shop/product-card';
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'All Products — Sattu (Satu), Grains & Flours',
+  alternates: { canonical: '/products' },
+};
 
 interface SearchParams {
   category?: string;
@@ -38,7 +44,9 @@ export default async function ProductsPage({
     conditions.push(lte(productsTable.price, parseInt(params.maxPrice) * 100));
   }
   if (params.q) {
-    conditions.push(ilike(productsTable.name, `%${params.q}%`));
+    // satu, sathu, saatu and सातु all mean sattu
+    const q = params.q.trim().replace(/\bsa+t+h?u+\b|सातु|सत्तु/gi, 'sattu');
+    conditions.push(ilike(productsTable.name, `%${q}%`));
   }
 
   const orderByClauses =

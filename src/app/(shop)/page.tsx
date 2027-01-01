@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import { db } from '@/lib/db';
 import {
   products as productsTable,
@@ -18,6 +19,8 @@ import {
 } from '@/components/shop/home-sections';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function HomePage() {
   // Fetch enabled sections first so we know which manual product IDs to load
