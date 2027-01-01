@@ -4,12 +4,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { X, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/lib/cart/store';
+import { removeItem, updateQuantity } from '@/lib/cart/tracked';
 import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 export function CartDrawer() {
-  const { items, isOpen, closeCart, updateQuantity, removeItem, getSubtotal } =
-    useCartStore();
+  const { items, isOpen, closeCart, getSubtotal } = useCartStore();
   const subtotal = getSubtotal();
 
   if (!isOpen) return null;

@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { useCartStore } from '@/lib/cart/store';
+import { fromCart, trackShop } from '@/lib/analytics';
 import { formatPrice, NEPAL_PROVINCES } from '@/lib/utils';
 import { computeShipping, type ShippingZoneLite } from '@/lib/shipping';
 import { Button } from '@/components/ui/button';
@@ -55,6 +56,14 @@ export function CheckoutForm({
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
 
   useEffect(() => setHydrated(true), []);
+
+  // Report the start of checkout once per visit to this page
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (!hydrated || checkoutTracked.current || items.length === 0) return;
+    checkoutTracked.current = true;
+    trackShop('checkout', items.map((i) => fromCart(i)));
+  }, [hydrated, items]);
 
   const subtotal = getSubtotal();
 

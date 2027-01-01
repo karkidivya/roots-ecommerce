@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { toast } from 'sonner';
 import { ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/lib/cart/store';
+import { addItem } from '@/lib/cart/tracked';
 import { formatPrice } from '@/lib/utils';
 import type { Product } from '@/lib/db/schema';
 
@@ -14,7 +15,6 @@ export function ProductCard({ product }: { product: Product }) {
   const onSale =
     product.compareAtPrice && product.compareAtPrice > product.price;
 
-  const addItem = useCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
 
   const handleAdd = (e: React.MouseEvent) => {
