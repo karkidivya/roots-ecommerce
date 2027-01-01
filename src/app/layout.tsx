@@ -23,11 +23,11 @@ const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || 'Nepal Shop';
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: `${APP_NAME} — Buy Sattu Online in Nepal | AKSHYATA`,
+    default: `${APP_NAME} — Buy Sattu (Satu) Online in Nepal | AKSHYATA`,
     template: `%s · ${APP_NAME}`,
   },
   description:
-    'Buy AKSHYATA sattu online in Nepal — chana, jau & multigrain sattu, slow-roasted and stone-ground. Heritage grains, millet flours and wild honey, farmer-direct. Home delivery in Biratnagar & across Nepal. Cash on delivery.',
+    'Buy AKSHYATA sattu (satu, सातु) online in Nepal — chana, jau & multigrain sattu, slow-roasted and stone-ground. Heritage grains, millet flours and wild honey, farmer-direct. Home delivery in Biratnagar & across Nepal. Cash on delivery.',
   keywords: [
     'sattu',
     'buy sattu online',
@@ -41,8 +41,11 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/brand/favicon-64.png', sizes: '64x64', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      // Google Search wants multiples of 48px
+      { url: '/brand/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/brand/favicon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/brand/favicon-144.png', sizes: '144x144', type: 'image/png' },
     ],
     apple: '/brand/apple-touch-icon.png',
   },

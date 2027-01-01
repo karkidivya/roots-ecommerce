@@ -41,6 +41,7 @@ export async function generateMetadata({
   return {
     title: product.metaTitle || product.name,
     description: product.metaDescription || product.shortDescription || product.description?.slice(0, 160),
+    alternates: { canonical: `${APP_URL}/products/${product.slug}` },
     openGraph: {
       images: product.images?.[0] ? [product.images[0]] : [],
     },

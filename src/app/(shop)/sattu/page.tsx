@@ -11,13 +11,21 @@ export const revalidate = 3600;
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
 export const metadata: Metadata = {
-  title: 'Sattu (सातु) — Benefits, How to Make Sattu Sharbat & Where to Buy in Nepal',
+  title: 'Best Sattu (Satu, सातु) in Nepal — How to Choose, Benefits & Price',
   description:
-    'Everything about sattu (सातु): health benefits, protein content, how to make sattu sharbat, chana vs jau vs multigrain — and where to buy fresh stone-ground sattu online in Biratnagar & all Nepal. Cash on delivery.',
+    'How to choose the best sattu (satu, सातु) in Nepal: chana vs jau vs multigrain, benefits, price and how to make sattu sharbat. Order fresh stone-ground satu online, cash on delivery.',
   alternates: { canonical: `${APP_URL}/sattu` },
 };
 
 const FAQS = [
+  {
+    q: 'Is it sattu, satu or sathu?',
+    a: 'They are all the same food: सातु in Nepali. Satu is closest to how it is said in Nepal, sattu is the common spelling in India and on many packets, and some people write sathu or saatu.',
+  },
+  {
+    q: 'Which is the best sattu (satu) in Nepal?',
+    a: 'It depends on how you will use it. Chana satu suits people who want more protein, jau (barley) satu makes a light summer drink, and multigrain satu is an easy everyday choice for the whole family. Whichever brand you buy, look for a short ingredient list, no added sugar, a recent packing date and a fresh roasted smell.',
+  },
   {
     q: 'What is sattu (सातु)?',
     a: 'Sattu is a traditional flour made by dry-roasting grains and pulses — most commonly chana (Bengal gram), jau (barley) or a multigrain mix — then stone-grinding them into a fine, ready-to-eat powder. It has been a staple source of energy and protein in the Terai and across Nepal for generations.',
@@ -64,7 +72,7 @@ export default async function SattuGuidePage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: 'Sattu (सातु): Benefits, Recipes & Where to Buy in Nepal',
+      headline: 'Best Sattu (Satu, सातु) in Nepal: How to Choose, Benefits & Price',
       author: { '@type': 'Organization', name: 'Grain Roots Food' },
       publisher: { '@type': 'Organization', name: 'Grain Roots Food' },
       mainEntityOfPage: `${APP_URL}/sattu`,
@@ -89,7 +97,7 @@ export default async function SattuGuidePage() {
 
       <p className="eyebrow mb-4">The complete guide</p>
       <h1 className="font-serif text-3xl sm:text-5xl leading-tight text-balance">
-        Sattu (सातु) — Nepal&apos;s original superfood
+        Sattu (Satu, सातु) — Nepal&apos;s original superfood
       </h1>
       <p className="mt-5 text-muted-foreground leading-relaxed max-w-2xl">
         Long before protein powders, our grandmothers already had the answer. Sattu —
@@ -112,6 +120,35 @@ export default async function SattuGuidePage() {
           </div>
         ))}
       </div>
+
+      {/* Choosing */}
+      <section className="mt-14">
+        <h2 className="font-serif text-2xl sm:text-3xl mb-4">
+          How to choose the best sattu in Nepal
+        </h2>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          Sattu, satu or sathu — however you spell सातु, the best one is fresh, simple and
+          right for how you will use it.
+        </p>
+        <ul className="space-y-3 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+          <li>
+            <strong className="text-foreground">Chana satu</strong> — roasted chickpea, for
+            more protein.
+          </li>
+          <li>
+            <strong className="text-foreground">Jau satu</strong> — roasted barley, for a
+            light summer drink.
+          </li>
+          <li>
+            <strong className="text-foreground">Multigrain satu</strong> — a mix of roasted
+            grains, for everyday family use.
+          </li>
+          <li>
+            <strong className="text-foreground">On any packet</strong>, check for a short
+            ingredient list, no added sugar and a recent packing date.
+          </li>
+        </ul>
+      </section>
 
       {/* Benefits */}
       <section className="mt-14">
